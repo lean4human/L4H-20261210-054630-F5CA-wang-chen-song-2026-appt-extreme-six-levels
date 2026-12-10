@@ -24,6 +24,30 @@
           "value": "结论确定了双三能级绝对正偏转置态极点所能具有的不同特征值的最大个数，同时给出普遍上界与取等态。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen target permits semidefinite density matrices, repeated eigenvalues, and zero if present. The attainment clause uses equality so the bound is sharp.",
+        "correspondence": {
+          "conclusion": "The Lean conjunction requires a universal upper bound of six and one specific extreme APPT state with exactly six distinct eigenvalues.",
+          "correspondence": "The verbatim README excerpts and Target.lean fragments map both languages of the membership definition to the same Lean state predicate. The target uses a product basis, conjugate transpose, the second-index swap and complex spectrum cardinality.",
+          "definitions": "For a density matrix, Definition 1 makes APPT membership equivalent to PPT after every global unitary. Both frozen versions give this equivalence and specify second-factor partial transpose, real convex extremality and distinct complex spectral values.",
+          "hypotheses": "The two local dimensions are three. The state is positive semidefinite with trace one, and extremality is taken within the APPT state set over the reals.",
+          "reviewer": "site-review-UN_JVdpEp8t0YmkQzq-qNh2D73XqXz_IsWget6WzH9Y",
+          "scope": "The review covers both languages of the frozen statement and assumptions for question four, including the sharp bound and its attainment. The paper poses the question and the pinned TrureTuring declaration supplies its answer.",
+          "source_statement": "The frozen English and Chinese statements answer arXiv:2603.20717v1 § VII, p. 29, question four, which asks for the largest achievable count of distinct eigenvalues of an extreme two-qutrit AP state."
+        },
+        "dependencies": "The target imports Mathlib and explicitly defines partial transpose and the state set. The fixed citation establishes both conjuncts, with the definitional bridge reserved for repository CI.",
+        "domains": "Use complex matrices with row and column indices in Fin 3 × Fin 3, global unitaries over that product basis, and real coefficients for the convex structure.",
+        "evidence": {
+          "audit_sha256": "d08114d6d1b46a88edc444be3cd628709a309e07b06f7c8ec3aadae2104f2b4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de3e5817e8679a38b4c2691470ac97a76f40837c307612b692ecbe8cfd3346f5"
+        },
+        "nonvacuity": "The normalized identity is an APPT density matrix. The existential clause requires an extreme member of the same set, as exhibited by the pinned TrureTuring result.",
+        "preparer": "site-publication-9de65fe9ba032934381358d55251c05701cff35a",
+        "reviewer": "site-review-UN_JVdpEp8t0YmkQzq-qNh2D73XqXz_IsWget6WzH9Y",
+        "source_sha256": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093",
+        "target_digest": "101f76d19785b9ae06c523802bd1f973e80b08899a439a196b5d0f18a413e9f8"
+      },
       "source": {
         "authors": [
           "Nalan Wang",
@@ -36,7 +60,7 @@
         "revision": "9de65fe9ba032934381358d55251c05701cff35a",
         "sha256": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "101f76d19785b9ae06c523802bd1f973e80b08899a439a196b5d0f18a413e9f8"
     }
   }

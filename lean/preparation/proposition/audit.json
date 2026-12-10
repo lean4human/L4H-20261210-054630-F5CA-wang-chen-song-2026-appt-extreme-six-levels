@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fixed dimensions still allow singular and nonsingular matrices as candidates for membership.",
+      "clause": "two-qutrit-domain",
+      "conclusion": "Every eligible state is an operator on the two-qutrit Hilbert space named in the frozen manuscript.",
+      "definitions": "A product of two Fin 3 index sets labels the product basis. Entries lie in the complex field.",
+      "dependencies": "Mathlib provides finite index types, complex scalars, matrix operations, and the spectrum on this algebra.",
+      "hypotheses": "The bipartition has two factors of local dimension three and therefore has dimension nine.",
+      "nonvacuity": "The matrix domain has a nine-by-nine identity and admits the normalized identity as a density matrix.",
+      "quantifiers": "Both the universal state and the existential witness range over matrices of the same fixed bipartite dimension.",
+      "scope_and_credit": "The two-qutrit dimension follows the wording of § VII question four and the AP m,n notation of Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are permitted by semidefiniteness. The trace condition excludes the zero matrix.",
+      "clause": "density-normalization",
+      "conclusion": "Both conditions belong to the state-set predicate that bounds the domain of the two proof obligations.",
+      "definitions": "Mathlib positive semidefiniteness and equality of the matrix trace to one encode the density matrix convention.",
+      "dependencies": "Mathlib supplies Matrix.PosSemidef and Matrix.trace for the product-indexed complex matrix.",
+      "hypotheses": "Positivity is semidefinite, and the trace is exactly one on the complex matrix.",
+      "nonvacuity": "The normalized identity has positive eigenvalues and its nine diagonal entries sum to one.",
+      "quantifiers": "Every state in the universal clause and the existential witness satisfies both density matrix conditions.",
+      "scope_and_credit": "The frozen manuscript makes explicit the density-state convention of the paper on pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary enforces ordinary PPT. Semidefiniteness includes cases of zero partial-transpose eigenvalues.",
+      "clause": "absolute-partial-transpose",
+      "conclusion": "The matrix tested for positivity is the partial transpose of the entire unitary conjugate.",
+      "definitions": "Partial transpose exchanges the second components of the row and column indices. The adjoint is on the right copy of U.",
+      "dependencies": "Matrix.unitaryGroup and matrix conjugate transpose come from Mathlib. The frozen target explicitly defines the index swap.",
+      "hypotheses": "For a density matrix, membership is equivalent to positive semidefiniteness after this operation for every unitary.",
+      "nonvacuity": "The normalized identity commutes with all unitaries and its second-factor partial transpose is itself.",
+      "quantifiers": "The quantified unitary ranges over the whole unitary group of the nine-dimensional complex space.",
+      "scope_and_credit": "This is Definition 1 on p. 3 specialized to two qutrits, using the usual PPT convention on the second factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary implies the original state is PPT, as in Definition 1. Positive semidefiniteness includes cases of zero partial-transpose eigenvalues.",
+      "clause": "absolute-partial-transpose-zh",
+      "conclusion": "Membership supplies the PPT test for every U. Conversely, the density conditions and the universal PPT test together give all three conjuncts of the Lean set predicate.",
+      "definitions": "The phrase 当且仅当 states both directions of membership. Partial transpose in the product basis swaps the second row and column indices.",
+      "dependencies": "The target uses the Mathlib unitary group and complex adjoint. Its partial transpose explicitly swaps the second basis indices.",
+      "hypotheses": "The preceding Chinese sentence fixes a positive semidefinite matrix of trace one. For such a matrix the universal PPT test is equivalent to set membership.",
+      "nonvacuity": "The normalized nine-dimensional identity is fixed by each global unitary conjugation and by partial transpose, so it satisfies both sides.",
+      "quantifiers": "The phrase 每个全局酉矩阵 ranges over every unitary on C³ ⊗ C³, as does the Lean unitary-group quantifier.",
+      "scope_and_credit": "The corrected excerpt agrees with the frozen English wording and specializes Definition 1 on p. 3 to the two-qutrit domain of question four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive coefficients summing to one describe open-segment interior. An endpoint expression by itself leaves extremality undecided.",
+      "clause": "real-extremality",
+      "conclusion": "A state is extreme when every decomposition with both convex coefficients strictly positive is trivial.",
+      "definitions": "Set.extremePoints over the real field is the convex-geometric extreme-point predicate on the complex matrix space.",
+      "dependencies": "The target uses Mathlib extremePoints with the real scalar action on complex matrices already defined.",
+      "hypotheses": "The state and both decomposition points belong to the APPT density-matrix set.",
+      "nonvacuity": "The pinned TrureTuring result supplies an extreme APPT state as the witness for the second obligation.",
+      "quantifiers": "Extreme-point membership in both clauses concerns all decompositions into two elements of the same state set.",
+      "scope_and_credit": "The paragraph after Definition 1 on p. 3 gives the nontrivial two-point convex combination characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues count once each. Zero contributes one precisely when it is an eigenvalue.",
+      "clause": "complex-spectrum-count",
+      "conclusion": "The count includes every eigenvalue in the spectrum, with exactly one contribution for every distinct value.",
+      "definitions": "A set spectrum over the complex field records eigenvalues as values. Its ncard counts them without multiplicity.",
+      "dependencies": "Mathlib supplies the complex matrix-algebra spectrum and Set.ncard. Finite matrix dimension guarantees a finite spectrum.",
+      "hypotheses": "The dimension is nine, so spectra are finite. Density-matrix positivity also gives real nonnegative eigenvalues.",
+      "nonvacuity": "A nine-dimensional spectrum can have six distinct values, as the pinned TrureTuring witness demonstrates.",
+      "quantifiers": "The same counting function is applied to each universally quantified state and to the existential witness.",
+      "scope_and_credit": "The term distinct eigenvalues in § VII question four refers to spectral values of the physical complex matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality permits six exactly, and includes spectra with repetitions or zero when the state qualifies.",
+      "clause": "six-upper-bound",
+      "conclusion": "A count of at most six holds for every eligible state. A state with seven or more would refute this conjunct.",
+      "definitions": "The test uses the real extreme-point predicate on the APPT state set and the complex spectrum cardinality.",
+      "dependencies": "The first conjunct depends on the same Mathlib predicates and explicit state set as the second conjunct.",
+      "hypotheses": "Membership in the APPT extreme-point set is the sole restriction on states quantified in this conjunct.",
+      "nonvacuity": "The second conjunct exhibits an eligible extreme state. Consequently this universal statement has an inhabited domain.",
+      "quantifiers": "The first conjunct quantifies over every extreme APPT two-qutrit state, using a universal quantifier.",
+      "scope_and_credit": "The paper poses the upper-bound question, and the numeral six here is the value supplied by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may have repeated eigenvalues. The definition counts each of the six values exactly once.",
+      "clause": "six-attainment",
+      "conclusion": "An eligible state attains six. Together with the upper bound this makes six the maximum asked for in § VII.",
+      "definitions": "Attainment means that the complex matrix spectrum contains precisely six distinct values as a set.",
+      "dependencies": "The existence clause uses the same state set and spectrum predicate as the universal clause. The citation supplies its witness.",
+      "hypotheses": "The witness must satisfy all density, universal-unitary, and real convex extremality requirements.",
+      "nonvacuity": "The cited result invokes six_level_attainment. The frozen archive records the spectrum (318, 312, 200, 169, 148, 148, 130, 130, 130) divided by 1685.",
+      "quantifiers": "The second conjunct asserts existence of a member of the same APPT extreme-point set with an exact count.",
+      "scope_and_credit": "Question four uses the word achievable. The attaining state comes from TrureTuring at the cited fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "de3e5817e8679a38b4c2691470ac97a76f40837c307612b692ecbe8cfd3346f5",
+  "repository": "lean4human/L4H-20261210-054630-F5CA-wang-chen-song-2026-appt-extreme-six-levels",
+  "reviewer_operation": "site-review-UN_JVdpEp8t0YmkQzq-qNh2D73XqXz_IsWget6WzH9Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements cover the full achievable-bound question in § VII, p. 29. Both specify two qutrits, positivity and trace one, and APPT membership if and only if the partial transpose is positive semidefinite after every global unitary conjugation. Definition 1 and the following paragraph give the APPT and convex extremality conditions. The cardinality of the finite complex spectrum counts each distinct eigenvalue once, including zero when present. The universal upper bound and an attaining extreme state together determine the maximum asked for in question four. Wang, Chen and Song pose that question, and the pinned TrureTuring declaration proves both clauses.",
+  "source_digest": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093",
+  "target_id": "proposition"
+}
