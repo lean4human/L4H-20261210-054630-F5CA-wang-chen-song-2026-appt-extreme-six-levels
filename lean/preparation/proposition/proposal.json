@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal{A}_{3,3}$ be the convex set of absolutely PPT density matrices on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$.",
+      "id": "two-qutrit-domain",
+      "lean_fragment": "abbrev WangChenSong.QutritMatrix :=\n  Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix $\\rho$ is positive semidefinite and has trace $1$.",
+      "id": "density-normalization",
+      "lean_fragment": "rho.PosSemidef ∧ rho.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership in $\\mathcal{A}_{3,3}$ means that $(U\\rho U^\\dagger)^\\Gamma$ is positive semidefinite for every global unitary $U$ on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$, where $\\Gamma$ is partial transposition on the second tensor factor in the product basis.",
+      "id": "absolute-partial-transpose",
+      "lean_fragment": "fun p q => rho (p.1, q.2) (q.1, p.2)\n\ndef WangChenSong.apStates : Set WangChenSong.QutritMatrix :=\n  {rho | rho.PosSemidef ∧ rho.trace = 1 ∧\n    ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n      (WangChenSong.partialTranspose\n        ((U : WangChenSong.QutritMatrix) * rho * (U : WangChenSong.QutritMatrix)ᴴ)).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho$ 属于 $\\mathcal{A}_{3,3}$ 当且仅当对 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上的每个全局酉矩阵 $U$，$(U\\rho U^\\dagger)^\\Gamma$ 都是半正定矩阵。这里 $\\Gamma$ 表示在乘积基下对第二个张量因子作偏转置。",
+      "id": "absolute-partial-transpose-zh",
+      "lean_fragment": "fun p q => rho (p.1, q.2) (q.1, p.2)\n\ndef WangChenSong.apStates : Set WangChenSong.QutritMatrix :=\n  {rho | rho.PosSemidef ∧ rho.trace = 1 ∧\n    ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n      (WangChenSong.partialTranspose\n        ((U : WangChenSong.QutritMatrix) * rho * (U : WangChenSong.QutritMatrix)ᴴ)).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extremality is with respect to real convex combinations in $\\mathcal{A}_{3,3}$.",
+      "id": "real-extremality",
+      "lean_fragment": "Set.extremePoints ℝ WangChenSong.apStates",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The eigenvalue count is the cardinality of the complex spectrum. Each value is counted once, including zero if it occurs.",
+      "id": "complex-spectrum-count",
+      "lean_fragment": "(spectrum ℂ rho).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every extreme point of $\\mathcal{A}_{3,3}$ has at most six distinct eigenvalues",
+      "id": "six-upper-bound",
+      "lean_fragment": "∀ rho ∈ Set.extremePoints ℝ WangChenSong.apStates, (spectrum ℂ rho).ncard ≤ 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some extreme point has exactly six distinct eigenvalues.",
+      "id": "six-attainment",
+      "lean_fragment": "∃ rho ∈ Set.extremePoints ℝ WangChenSong.apStates, (spectrum ℂ rho).ncard = 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9de65fe9ba032934381358d55251c05701cff35a",
+  "reading": {
+    "en": {
+      "contribution": "The target requires the universal bound of six distinct eigenvalues and an extreme AP state attaining six.",
+      "credit": "Nalan Wang, Lin Chen and Zhiwei Song pose the question in arXiv:2603.20717v1. TrureTuring supplies the later proof in the fixed QutritExtremeSixLevels.result declaration.",
+      "motivation": "After characterizing the full-rank two-qutrit AP extreme states with three distinct eigenvalues, Wang, Chen and Song ask how many distinct eigenvalues an extreme two-qutrit AP state can have.",
+      "statement": "Let $\\mathcal{A}_{3,3}$ be the convex set of absolutely PPT density matrices on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$. Prove that every extreme point of $\\mathcal{A}_{3,3}$ has at most six distinct eigenvalues and that some extreme point has exactly six distinct eigenvalues.",
+      "title": "Sharp eigenvalue bound for extreme two-qutrit absolutely PPT states"
+    },
+    "zh": {
+      "contribution": "目标对所有符合条件的极点给出六个不同特征值的上界，并要求存在恰有六个不同特征值的极点。",
+      "credit": "Nalan Wang、Lin Chen 和 Zhiwei Song 在 arXiv:2603.20717v1 提问。TrureTuring 的固定 Lean 声明证明普遍上界和取等。",
+      "motivation": "Wang、Chen 和 Song 刻画了满秩三谱级的双三能级 AP 极点，并在第四问询问双三能级绝对正偏转置态极点最多有多少个不同特征值。",
+      "statement": "设 $\\mathcal{A}_{3,3}$ 是 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上绝对正偏转置（APPT）密度矩阵构成的凸集。证明 $\\mathcal{A}_{3,3}$ 的每个极点至多有六个不同的特征值，并且存在恰有六个不同特征值的极点。",
+      "title": "双三能级绝对正偏转置态极点的不同特征值个数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054630-F5CA-wang-chen-song-2026-appt-extreme-six-levels",
+  "review_scope": {
+    "boundary_cases": "The frozen target permits semidefinite density matrices, repeated eigenvalues, and zero if present. The attainment clause uses equality so the bound is sharp.",
+    "correspondence": {
+      "conclusion": "The Lean conjunction requires a universal upper bound of six and one specific extreme APPT state with exactly six distinct eigenvalues.",
+      "correspondence": "The verbatim README excerpts and Target.lean fragments map both languages of the membership definition to the same Lean state predicate. The target uses a product basis, conjugate transpose, the second-index swap and complex spectrum cardinality.",
+      "definitions": "For a density matrix, Definition 1 makes APPT membership equivalent to PPT after every global unitary. Both frozen versions give this equivalence and specify second-factor partial transpose, real convex extremality and distinct complex spectral values.",
+      "hypotheses": "The two local dimensions are three. The state is positive semidefinite with trace one, and extremality is taken within the APPT state set over the reals.",
+      "reviewer": "site-review-UN_JVdpEp8t0YmkQzq-qNh2D73XqXz_IsWget6WzH9Y",
+      "scope": "The review covers both languages of the frozen statement and assumptions for question four, including the sharp bound and its attainment. The paper poses the question and the pinned TrureTuring declaration supplies its answer.",
+      "source_statement": "The frozen English and Chinese statements answer arXiv:2603.20717v1 § VII, p. 29, question four, which asks for the largest achievable count of distinct eigenvalues of an extreme two-qutrit AP state."
+    },
+    "dependencies": "The target imports Mathlib and explicitly defines partial transpose and the state set. The fixed citation establishes both conjuncts, with the definitional bridge reserved for repository CI.",
+    "domains": "Use complex matrices with row and column indices in Fin 3 × Fin 3, global unitaries over that product basis, and real coefficients for the convex structure.",
+    "nonvacuity": "The normalized identity is an APPT density matrix. The existential clause requires an extreme member of the same set, as exhibited by the pinned TrureTuring result.",
+    "preparer": "site-publication-9de65fe9ba032934381358d55251c05701cff35a",
+    "reviewer": "site-review-UN_JVdpEp8t0YmkQzq-qNh2D73XqXz_IsWget6WzH9Y",
+    "source_sha256": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093",
+    "target_digest": "101f76d19785b9ae06c523802bd1f973e80b08899a439a196b5d0f18a413e9f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nalan Wang",
+      "Lin Chen",
+      "Zhiwei Song"
+    ],
+    "locator": "arXiv:2603.20717v1, § VII (Conclusions), p. 29 (printed and PDF), fourth question in the opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "Wang, Chen and Song characterize the full-rank three-eigenvalue case in this preprint and ask for the sharp bound over all extreme two-qutrit APPT states in § VII. TrureTuring proves the universal upper bound of six and constructs an attaining extreme state in D5.S3.Quantum.Entanglement.AbsolutePPT.QutritExtremeSixLevels.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "9de65fe9ba032934381358d55251c05701cff35a",
+    "sha256": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093"
+  },
+  "source_digest": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093",
+  "sources": {
+    "README.md": {
+      "sha256": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder Matrix\n\nabbrev WangChenSong.QutritMatrix :=\n  Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ\n\ndef WangChenSong.partialTranspose (rho : WangChenSong.QutritMatrix) :\n    WangChenSong.QutritMatrix :=\n  fun p q => rho (p.1, q.2) (q.1, p.2)\n\ndef WangChenSong.apStates : Set WangChenSong.QutritMatrix :=\n  {rho | rho.PosSemidef ∧ rho.trace = 1 ∧\n    ∀ U : Matrix.unitaryGroup (Fin 3 × Fin 3) ℂ,\n      (WangChenSong.partialTranspose\n        ((U : WangChenSong.QutritMatrix) * rho * (U : WangChenSong.QutritMatrix)ᴴ)).PosSemidef}\n\ndef wishpool_target_prop : Prop :=\n  (∀ rho ∈ Set.extremePoints ℝ WangChenSong.apStates, (spectrum ℂ rho).ncard ≤ 6) ∧\n    ∃ rho ∈ Set.extremePoints ℝ WangChenSong.apStates, (spectrum ℂ rho).ncard = 6\n",
+    "state": "preparing",
+    "target_digest": "101f76d19785b9ae06c523802bd1f973e80b08899a439a196b5d0f18a413e9f8"
+  },
+  "target_id": "proposition"
+}
