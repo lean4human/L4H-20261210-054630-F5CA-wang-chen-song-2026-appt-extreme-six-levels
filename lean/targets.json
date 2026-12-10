@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054630-F5CA-wang-chen-song-2026-appt-extreme-six-levels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal{A}_{3,3}$ be the convex set of absolutely PPT density matrices on $\\mathbb{C}^3\\otimes\\mathbb{C}^3$. Prove that every extreme point of $\\mathcal{A}_{3,3}$ has at most six distinct eigenvalues and that some extreme point has exactly six distinct eigenvalues.",
+          "title": "Sharp eigenvalue bound for extreme two-qutrit absolutely PPT states",
+          "value": "The result determines the maximum number of distinct eigenvalues of an extreme two-qutrit absolutely PPT state, with a universal bound and an attaining state."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal{A}_{3,3}$ 是 $\\mathbb{C}^3\\otimes\\mathbb{C}^3$ 上绝对正偏转置（APPT）密度矩阵构成的凸集。证明 $\\mathcal{A}_{3,3}$ 的每个极点至多有六个不同的特征值，并且存在恰有六个不同特征值的极点。",
+          "title": "双三能级绝对正偏转置态极点的不同特征值个数上界",
+          "value": "结论确定了双三能级绝对正偏转置态极点所能具有的不同特征值的最大个数，同时给出普遍上界与取等态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nalan Wang",
+          "Lin Chen",
+          "Zhiwei Song"
+        ],
+        "locator": "arXiv:2603.20717v1, § VII (Conclusions), p. 29 (printed and PDF), fourth question in the opening paragraph.",
+        "path": "README.md",
+        "prior_credit": "Wang, Chen and Song characterize the full-rank three-eigenvalue case in this preprint and ask for the sharp bound over all extreme two-qutrit APPT states in § VII. TrureTuring proves the universal upper bound of six and constructs an attaining extreme state in D5.S3.Quantum.Entanglement.AbsolutePPT.QutritExtremeSixLevels.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "6e7a3751108e08b11078b07c0afda1539f144cc6",
+        "sha256": "fe9509e661da0b82dafdcc06208a1d39f0a48260e788782ab446a90a32adb503"
+      },
+      "state": "preparing",
+      "target_digest": "101f76d19785b9ae06c523802bd1f973e80b08899a439a196b5d0f18a413e9f8"
+    }
+  }
 }
