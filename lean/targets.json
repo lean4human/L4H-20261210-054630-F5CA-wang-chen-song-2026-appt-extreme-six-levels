@@ -33,8 +33,8 @@
         "locator": "arXiv:2603.20717v1, § VII (Conclusions), p. 29 (printed and PDF), fourth question in the opening paragraph.",
         "path": "README.md",
         "prior_credit": "Wang, Chen and Song characterize the full-rank three-eigenvalue case in this preprint and ask for the sharp bound over all extreme two-qutrit APPT states in § VII. TrureTuring proves the universal upper bound of six and constructs an attaining extreme state in D5.S3.Quantum.Entanglement.AbsolutePPT.QutritExtremeSixLevels.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
-        "revision": "6e7a3751108e08b11078b07c0afda1539f144cc6",
-        "sha256": "fe9509e661da0b82dafdcc06208a1d39f0a48260e788782ab446a90a32adb503"
+        "revision": "9de65fe9ba032934381358d55251c05701cff35a",
+        "sha256": "53020779dc54ea25c6512b5748cac0097834afc1d0a65c120e191eca2a341093"
       },
       "state": "preparing",
       "target_digest": "101f76d19785b9ae06c523802bd1f973e80b08899a439a196b5d0f18a413e9f8"
